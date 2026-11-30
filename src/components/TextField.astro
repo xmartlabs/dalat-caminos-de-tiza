@@ -144,13 +144,13 @@ const {
   }
 
   /* error */
-  .field input.invalid,
-  .field textarea.invalid {
+  .field--error input,
+  .field--error textarea {
     border-color: var(--border-danger);
   }
 
-  .field input.invalid:focus,
-  .field textarea.invalid:focus {
+  .field--error input:focus,
+  .field--error textarea:focus {
     box-shadow: 0 0 0 1px var(--border-focus-subtle), 0 0 0 3px var(--border-danger);
   }
 
