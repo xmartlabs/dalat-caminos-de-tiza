@@ -234,7 +234,7 @@ import Button from '../components/Button.astro';
       <div>
         <h2>Colaborar</h2>
         <p>Tus donaciones nos permiten sostener la misión de la escuela y brindar la educación que los niños merecen.</p>
-        <Button href="https://www.mercadopago.com.ar" variant="primary" class="btn-mp" target="_blank" rel="noopener">
+        <Button href="https://mpago.la/1i8FrG9" variant="primary" class="btn-mp" target="_blank" rel="noopener">
           <img src="/assets/icon-mercadopago.svg" alt="" class="mp-icon" />
           Donar con Mercado Pago
         </Button>
@@ -257,7 +257,7 @@ import Button from '../components/Button.astro';
       <h3>También podés contactarnos.</h3>
       <form
         class="contact-form"
-        action="https://formspree.io/f/REEMPLAZAR_ID"
+        action="https://formspree.io/f/mvkajrvg"
         method="POST"
         novalidate
       >
@@ -269,6 +269,14 @@ import Button from '../components/Button.astro';
         <TextField label="Mensaje" name="mensaje" textarea rows={5} required />
         <Button type="submit" class="form-submit">Enviar mensaje</Button>
       </form>
+      <div class="form-success" hidden>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="19.5" stroke="currentColor"/>
+          <path d="M12 20.5L17.5 26L28 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="form-success__title">¡Mensaje enviado!</p>
+        <p class="form-success__sub">Te respondemos a la brevedad.</p>
+      </div>
     </div>
   </section>
 
@@ -279,11 +287,11 @@ import Button from '../components/Button.astro';
     </a>
     <p>© 2026 Caminos de Tiza | escuelitas ambulantes</p>
     <div class="footer__social">
-      <a href="#" aria-label="Facebook"><img src="/assets/sm-facebook.svg" alt="" width="24" height="24" /></a>
-      <a href="#" aria-label="Instagram"><img src="/assets/sm-instagram.svg" alt="" width="24" height="24" /></a>
-      <a href="#" aria-label="TikTok"><img src="/assets/sm-tiktok.svg" alt="" width="24" height="24" /></a>
-      <a href="#" aria-label="X"><img src="/assets/sm-x.svg" alt="" width="24" height="24" /></a>
-      <a href="#" aria-label="YouTube"><img src="/assets/sm-youtube.svg" alt="" width="24" height="24" /></a>
+      <a href="https://www.facebook.com/caminosdetiza/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="/assets/sm-facebook.svg" alt="" width="24" height="24" /></a>
+      <a href="https://www.instagram.com/julio.m.pereyra" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/sm-instagram.svg" alt="" width="24" height="24" /></a>
+      <a href="https://www.tiktok.com/@julio.manuel.pereyra" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/sm-tiktok.svg" alt="" width="24" height="24" /></a>
+      <a href="https://x.com/PereyraJulioM" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="/assets/sm-x.svg" alt="" width="24" height="24" /></a>
+      <a href="https://youtube.com/@juliomanuelpereyra" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/sm-youtube.svg" alt="" width="24" height="24" /></a>
     </div>
   </footer>
 
@@ -633,6 +641,19 @@ import Button from '../components/Button.astro';
 .form-row { display: flex; flex-wrap: wrap; gap: var(--space-5); }
 :global(.form-row > .field) { flex: 1 0 200px; }
 :global(.form-submit) { align-self: flex-start; width: auto; }
+
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-6);
+  color: var(--fg-brand);
+  text-align: center;
+}
+.form-success__title { font-size: var(--font-title-xs-size); font-weight: var(--font-weight-medium); color: var(--fg-neutral-default); }
+.form-success__sub { font-size: var(--font-body-m-size); color: var(--fg-neutral-subtle); }
 :global(.btn-mp) { align-self: flex-start; max-width: 100%; }
 .mp-icon { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
 
@@ -698,7 +719,9 @@ import Button from '../components/Button.astro';
   menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 
   const form = document.querySelector('.contact-form');
-  form?.addEventListener('submit', (e) => {
+  const formSuccess = document.querySelector('.form-success');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
     let valid = true;
     form.querySelectorAll('input, textarea').forEach(el => {
       const errorEl = el.parentElement?.querySelector('.field-error');
@@ -710,23 +733,36 @@ import Button from '../components/Button.astro';
       } else if (el.validity.patternMismatch) {
         msg = 'El nombre no puede ser solo números.';
       }
-      const iconSvg = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="6" cy="6" r="5.5" stroke="#c0392b"/><path d="M6 5v4" stroke="#c0392b" stroke-linecap="round"/><circle cx="6" cy="3.5" r="0.5" fill="#c0392b"/></svg>`;
+      const iconSvg = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M6 5v4" stroke="currentColor" stroke-linecap="round"/><circle cx="6" cy="3.5" r="0.5" fill="currentColor"/></svg>`;
       if (msg) {
         valid = false;
-        el.classList.add('invalid');
+        el.parentElement?.classList.add('field--error');
         if (errorEl) { errorEl.innerHTML = iconSvg + msg; errorEl.hidden = false; }
       } else {
-        el.classList.remove('invalid');
+        el.parentElement?.classList.remove('field--error');
         if (errorEl) { errorEl.hidden = true; }
       }
     });
-    if (!valid) e.preventDefault();
+    if (!valid) return;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        const wrapper = form.closest('.contact__form-wrapper');
+        if (wrapper) wrapper.style.minHeight = wrapper.offsetHeight + 'px';
+        form.hidden = true;
+        if (formSuccess) formSuccess.hidden = false;
+      }
+    } catch {}
   });
   form?.querySelectorAll('input, textarea').forEach(el => {
     el.addEventListener('input', () => {
       const errorEl = el.parentElement?.querySelector('.field-error');
       if (el.validity.valid) {
-        el.classList.remove('invalid');
+        el.parentElement?.classList.remove('field--error');
         if (errorEl) errorEl.hidden = true;
       }
     });

@@ -1,5 +1,8 @@
 ---
 // Design system catalog — solo dev
+if (import.meta.env.PROD) {
+  return Astro.redirect('/');
+}
 import TextField from '../components/TextField.astro';
 import Button from '../components/Button.astro';
 ---
