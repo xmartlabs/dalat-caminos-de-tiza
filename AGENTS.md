@@ -1,3 +1,7 @@
+## Before pushing
+
+Before running `git push`, always show the commit title and body (body only if it has content) and wait for explicit approval.
+
 ## Language
 
 Everything inside the local project folder must be in English: code, comments, commit messages, file names, folder names, and conversations with Claude.
