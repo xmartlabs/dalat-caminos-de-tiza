@@ -1,3 +1,7 @@
+## Language
+
+Everything inside the local project folder must be in English: code, comments, commit messages, file names, folder names, and conversations with Claude.
+
 ## Development
 
 When starting the dev server, use background mode:
