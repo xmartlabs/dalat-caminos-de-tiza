@@ -134,7 +134,7 @@ import Button from '../components/Button.astro';
       </article>
     </div>
     <div class="differentiator">
-      <p class="accent" style="color: white;">lo que nos hace únicos</p>
+      <p class="accent" style="color: white;">Lo que nos hace únicos</p>
       <p>La única propuesta educativa comunitaria e itinerante para niños con discapacidad en contextos interculturales y rurales.</p>
     </div>
   </section>
@@ -238,9 +238,17 @@ import Button from '../components/Button.astro';
           <img src="/assets/icon-mercadopago.svg" alt="" class="mp-icon" />
           Donar con Mercado Pago
         </Button>
+        <p class="copy-alias-info">Podés donar por transferencia bancaria al alias <strong>ProfeJulioPereyra</strong></p>
+        <div class="copy-alias">
+          <Button variant="primary" class="js-copy-alias">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar alias
+          </Button>
+          <span class="copy-feedback" hidden>¡Copiado!</span>
+        </div>
         <p class="transfer-info">
           o hacernos una transferencia bancaria a <strong>ProfeJulioPereyra</strong>
-          <button class="btn-copy" aria-label="Copiar alias" title="Copiar alias">
+          <button class="btn-copy js-copy-alias" aria-label="Copiar alias" title="Copiar alias">
             <img src="/assets/icon-solidarity.svg" alt="" width="16" height="16" style="display:none" />
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
@@ -526,7 +534,7 @@ import Button from '../components/Button.astro';
   gap: var(--space-4);
   box-shadow: var(--shadow-sm);
 }
-.differentiator p:last-child { font-size: var(--font-body-s-size); line-height: 1.6; }
+.differentiator p:last-child { font-size: var(--font-body-m-size); line-height: 1.6; }
 
 /* COMMUNITY */
 .community {
@@ -548,7 +556,7 @@ import Button from '../components/Button.astro';
   gap: 10px;
 }
 .community__card h3 { font-size: var(--font-body-m-size); font-weight: var(--font-weight-medium); line-height: 1.7; }
-.community__card p { font-size: var(--font-body-s-size); color: var(--fg-neutral-subtle); line-height: 1.6; }
+.community__card p { font-size: var(--font-body-m-size); color: var(--fg-neutral-subtle); line-height: 1.6; }
 
 .label { font-size: var(--font-body-xs-size); font-weight: var(--font-weight-medium); color: var(--fg-neutral-subtle); letter-spacing: 0.05em; }
 .territories { display: flex; flex-direction: column; gap: 14px; }
@@ -575,8 +583,8 @@ import Button from '../components/Button.astro';
 }
 .person-card__avatar { width: 44px; height: 44px; border-radius: 22px; overflow: hidden; background: var(--bg-brand-bold); flex-shrink: 0; }
 .person-card__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.person-card__name { font-size: var(--font-body-s-size); font-weight: var(--font-weight-medium); color: var(--fg-neutral-default); }
-.person-card__role { font-size: var(--font-body-xs-size); color: var(--fg-neutral-subtle); }
+.person-card__name { font-size: var(--font-body-m-size); font-weight: var(--font-weight-medium); color: var(--fg-neutral-default); }
+.person-card__role { font-size: var(--font-body-s-size); color: var(--fg-neutral-subtle); }
 
 /* IMPACT */
 .impact {
@@ -590,10 +598,10 @@ import Button from '../components/Button.astro';
 }
 .impact__title { font-size: var(--font-title-xl-size); font-weight: var(--font-weight-medium); line-height: 1.15; white-space: nowrap; }
 .impact__divider { width: 1px; height: 100px; background: rgba(255,255,255,0.4); flex-shrink: 0; }
-.impact__stats { display: flex; flex: 1; gap: var(--space-6); flex-wrap: wrap; }
-.stat { flex: 1 0 100px; display: flex; flex-direction: column; gap: var(--space-1); text-align: center; }
+.impact__stats { --cols: 5; display: flex; flex: 1; min-width: 0; gap: var(--space-6); flex-wrap: wrap; justify-content: center; }
+.stat { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--space-6)) / var(--cols)); min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); text-align: center; }
 .stat__number { font-size: var(--font-accent-size); line-height: 1.3; }
-.stat__desc { font-size: var(--font-body-s-size); line-height: 1.6; opacity: 0.92; }
+.stat__desc { font-size: var(--font-body-m-size); line-height: 1.6; opacity: 0.92; }
 .stat__desc span { display: block; }
 
 /* CONTACT */
@@ -655,6 +663,15 @@ import Button from '../components/Button.astro';
 .form-success__title { font-size: var(--font-title-xs-size); font-weight: var(--font-weight-medium); color: var(--fg-neutral-default); }
 .form-success__sub { font-size: var(--font-body-m-size); color: var(--fg-neutral-subtle); }
 :global(.btn-mp) { align-self: flex-start; max-width: 100%; }
+.copy-alias-info { display: none; font-size: var(--font-body-m-size); line-height: 1.7; }
+.copy-alias { display: none; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+/* The Mercado Pago link only works on phones and tablets, so show a copy-alias button instead when the main input is a mouse or trackpad */
+@media (hover: hover) and (pointer: fine) {
+  .contact__donation :global(.btn-mp) { display: none; }
+  .transfer-info { display: none; }
+  .copy-alias-info { display: block; }
+  .copy-alias { display: flex; }
+}
 .mp-icon { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
 
 /* FOOTER */
@@ -674,6 +691,15 @@ import Button from '../components/Button.astro';
 .footer__social a:hover { background: rgba(255,255,255,0.1); }
 
 /* RESPONSIVE */
+/* Impact stats: 5 in a row, then 3/2, then 2/2/1, then stacked */
+@media (max-width: 1439px) {
+  .impact__stats { --cols: 3; }
+}
+
+@media (max-width: 1200px) {
+  .impact__stats { --cols: 2; }
+}
+
 @media (max-width: 1024px) {
   .services__grid { grid-template-columns: repeat(2, 1fr); }
   .community__grid { grid-template-columns: repeat(2, 1fr); }
@@ -685,6 +711,13 @@ import Button from '../components/Button.astro';
   .nav__burger { display: flex; }
 }
 
+@media (max-width: 900px) {
+  .impact { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+  .impact__divider { display: none; }
+  .impact__stats { width: 100%; flex-direction: column; flex-wrap: nowrap; gap: var(--space-4); }
+  .stat { flex: none; text-align: left; }
+}
+
 @media (max-width: 768px) {
   .about { flex-direction: column; }
   .about__left { padding: var(--space-12) var(--margin); min-height: unset; flex-wrap: wrap; }
@@ -692,10 +725,6 @@ import Button from '../components/Button.astro';
   .services__grid { grid-template-columns: 1fr; }
   .service-card__content { min-height: unset; }
   .community__grid { grid-template-columns: 1fr; }
-  .impact { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
-  .impact__divider { display: none; }
-  .impact__stats { flex-direction: column; gap: var(--space-4); }
-  .stat { text-align: left; }
   .footer { flex-direction: column; align-items: flex-start; }
 }
 </style>
@@ -768,9 +797,11 @@ import Button from '../components/Button.astro';
     });
   });
 
-  document.querySelector('.btn-copy')?.addEventListener('click', async () => {
-    await navigator.clipboard.writeText('ProfeJulioPereyra');
-    const label = document.querySelector('.copy-feedback');
-    if (label) label.hidden = false;
+  document.querySelectorAll('.js-copy-alias').forEach(button => {
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText('ProfeJulioPereyra');
+      const label = button.parentElement?.querySelector('.copy-feedback');
+      if (label) label.hidden = false;
+    });
   });
 </script>
