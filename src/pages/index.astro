@@ -238,9 +238,17 @@ import Button from '../components/Button.astro';
           <img src="/assets/icon-mercadopago.svg" alt="" class="mp-icon" />
           Donar con Mercado Pago
         </Button>
+        <p class="copy-alias-info">Podés donar por transferencia bancaria al alias <strong>ProfeJulioPereyra</strong></p>
+        <div class="copy-alias">
+          <Button variant="primary" class="js-copy-alias">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar alias
+          </Button>
+          <span class="copy-feedback" hidden>¡Copiado!</span>
+        </div>
         <p class="transfer-info">
           o hacernos una transferencia bancaria a <strong>ProfeJulioPereyra</strong>
-          <button class="btn-copy" aria-label="Copiar alias" title="Copiar alias">
+          <button class="btn-copy js-copy-alias" aria-label="Copiar alias" title="Copiar alias">
             <img src="/assets/icon-solidarity.svg" alt="" width="16" height="16" style="display:none" />
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
@@ -655,6 +663,15 @@ import Button from '../components/Button.astro';
 .form-success__title { font-size: var(--font-title-xs-size); font-weight: var(--font-weight-medium); color: var(--fg-neutral-default); }
 .form-success__sub { font-size: var(--font-body-m-size); color: var(--fg-neutral-subtle); }
 :global(.btn-mp) { align-self: flex-start; max-width: 100%; }
+.copy-alias-info { display: none; font-size: var(--font-body-m-size); line-height: 1.7; }
+.copy-alias { display: none; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+/* The Mercado Pago link only works on phones and tablets, so show a copy-alias button instead when the main input is a mouse or trackpad */
+@media (hover: hover) and (pointer: fine) {
+  .contact__donation :global(.btn-mp) { display: none; }
+  .transfer-info { display: none; }
+  .copy-alias-info { display: block; }
+  .copy-alias { display: flex; }
+}
 .mp-icon { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
 
 /* FOOTER */
@@ -768,9 +785,11 @@ import Button from '../components/Button.astro';
     });
   });
 
-  document.querySelector('.btn-copy')?.addEventListener('click', async () => {
-    await navigator.clipboard.writeText('ProfeJulioPereyra');
-    const label = document.querySelector('.copy-feedback');
-    if (label) label.hidden = false;
+  document.querySelectorAll('.js-copy-alias').forEach(button => {
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText('ProfeJulioPereyra');
+      const label = button.parentElement?.querySelector('.copy-feedback');
+      if (label) label.hidden = false;
+    });
   });
 </script>
