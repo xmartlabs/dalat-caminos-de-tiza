@@ -90,21 +90,29 @@
   --radius-pill: 999px;
 
   /* ── Typography ────────────────────────────────────────────── */
-  --font-title-xxl-size:      64px;
-  --font-title-xl-size:      48px;
-  --font-title-l-size:      40px;
-  --font-title-m-size:      32px;
-  --font-title-s-size:      28px;
-  --font-title-xs-size:      24px;
-  --font-body-l-size:  20px;
-  --font-body-m-size:  16px;
-  --font-body-s-size:  14px;
-  --font-body-xs-size: 12px;
-  --font-accent-size:  32px;
-
-  /* ── Font Weight ──────────────────────────────────────────── */
+  --font-family-primary: 'Work Sans', sans-serif;
+  --font-family-accent:  'Caveat', cursive;
   --font-weight-regular: 400;
   --font-weight-medium:  500;
+
+  /* ── Text styles ───────────────────────────────────────────── */
+  /* One token per style: weight, size / line height, typeface. Use it with `font: var(--text-…)`.
+     rem follows the text size set in the browser (1rem = 16px by default). */
+  --text-title-xxl:       var(--font-weight-medium) 4rem/4.75rem var(--font-family-primary); /* 64 / 76px */
+  --text-title-xl:        var(--font-weight-medium) 3rem/3.5rem var(--font-family-primary); /* 48 / 56px */
+  --text-title-l:         var(--font-weight-medium) 2.5rem/3rem var(--font-family-primary); /* 40 / 48px */
+  --text-title-m:         var(--font-weight-medium) 2rem/2.5rem var(--font-family-primary); /* 32 / 40px */
+  --text-title-s:         var(--font-weight-medium) 1.75rem/2rem var(--font-family-primary); /* 28 / 32px */
+  --text-title-xs:        var(--font-weight-medium) 1.5rem/1.75rem var(--font-family-primary); /* 24 / 28px */
+  --text-body-l:          var(--font-weight-regular) 1.25rem/2rem var(--font-family-primary); /* 20 / 32px */
+  --text-body-l-medium:   var(--font-weight-medium) 1.25rem/2rem var(--font-family-primary); /* 20 / 32px */
+  --text-body-m:          var(--font-weight-regular) 1rem/1.5rem var(--font-family-primary); /* 16 / 24px */
+  --text-body-m-medium:   var(--font-weight-medium) 1rem/1.5rem var(--font-family-primary); /* 16 / 24px */
+  --text-body-s:          var(--font-weight-regular) 0.875rem/1.25rem var(--font-family-primary); /* 14 / 20px */
+  --text-body-s-medium:   var(--font-weight-medium) 0.875rem/1.25rem var(--font-family-primary); /* 14 / 20px */
+  --text-body-xs:         var(--font-weight-regular) 0.75rem/1rem var(--font-family-primary); /* 12 / 16px */
+  --text-body-xs-medium:  var(--font-weight-medium) 0.75rem/1rem var(--font-family-primary); /* 12 / 16px */
+  --text-accent:          var(--font-weight-regular) 2rem/2.5rem var(--font-family-accent); /* 32 / 40px */
 
   /* ── Shadows ───────────────────────────────────────────────── */
   --shadow-sm: 0 1px 2px 0 rgba(22, 15, 13, 0.06);
@@ -119,13 +127,13 @@
 @media (max-width: 768px) {
   :root {
     --margin:              24px;
-    --font-title-xxl-size:        40px;
-    --font-title-xl-size:        32px;
-    --font-title-l-size:        24px;
-    --font-title-m-size:        20px;
-    --font-title-s-size:        18px;
-    --font-title-xs-size:        16px;
-    --font-body-l-size:    16px;
+
+    --text-title-xxl:       var(--font-weight-medium) 2.5rem/3rem var(--font-family-primary); /* 40 / 48px */
+    --text-title-xl:        var(--font-weight-medium) 2.25rem/2.75rem var(--font-family-primary); /* 36 / 44px */
+    --text-title-l:         var(--font-weight-medium) 2rem/2.5rem var(--font-family-primary); /* 32 / 40px */
+    --text-title-m:         var(--font-weight-medium) 1.75rem/2rem var(--font-family-primary); /* 28 / 32px */
+    --text-title-s:         var(--font-weight-medium) 1.5rem/1.75rem var(--font-family-primary); /* 24 / 28px */
+    --text-title-xs:        var(--font-weight-medium) 1.25rem/1.5rem var(--font-family-primary); /* 20 / 24px */
   }
 }
 
@@ -137,15 +145,15 @@ html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 70px; }
 
 body {
-  font-family: 'Work Sans', sans-serif;
-  font-size: var(--font-body-m-size);
+  font: var(--text-body-m);
   color: var(--fg-neutral-default);
   background: var(--bg-surface-default);
-  line-height: 1.7;
 }
 
 img { display: block; max-width: 100%; }
 
 a { color: inherit; text-decoration: none; }
 
-.accent { font-family: 'Caveat', cursive; font-size: var(--font-accent-size); line-height: 1.3; color: var(--fg-brand); }
+strong { font-weight: var(--font-weight-medium); }
+
+.accent { font: var(--text-accent); color: var(--fg-brand); }
